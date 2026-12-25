@@ -1,0 +1,29 @@
+# pjson 语言定义 —— 对应 VSCode 扩展 language-configuration-pjson
+# 高亮使用自定义 tree-sitter 语法 (pjson-grammar 仓库), 规则与 VSCode tmGrammar 对齐:
+# 未加引号键名 / GA 高级字符串 / // 与块注释 / 尾逗号
+
+name = "pjson"
+grammar = "pjson"
+path_suffixes = ["pjson", "psjson"]
+
+# 对应 language-configuration.json 的 comments.lineComment
+# 使 Ctrl+/ (editor::ToggleComments) 可用
+line_comments = ["// "]
+
+# 对应 autoClosingPairs / surroundingPairs
+# 注意: Zed 的 regex 不支持 lookahead, 且无 VSCode 的 notIn 语义差异, 用 not_in 近似
+brackets = [
+  { start = "{", end = "}", close = true, newline = true, surround = true },
+  { start = "[", end = "]", close = true, newline = true, surround = true },
+  { start = "'", end = "'", close = true, newline = false, not_in = ["string", "comment"] },
+  { start = "\"", end = "\"", close = true, newline = false, not_in = ["string"] },
+]
+
+# 对应 indentationRules (VSCode 模式用了 lookahead, Zed 用 Rust regex, 这里做了等价简化)
+# 以 { 或 [ 结尾的行 -> 下一行缩进一级
+increase_indent_pattern = ".*[\\{\\[]\\s*$"
+# 以 } 或 ] 开头的行 -> 本行退一格
+decrease_indent_pattern = "^\\s*[\\}\\]]"
+
+tab_size = 2
+hard_tabs = false

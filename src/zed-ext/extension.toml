@@ -1,0 +1,11 @@
+id = "pjson"
+name = "PJSON"
+version = "0.2.0"
+schema_version = 1
+authors = ["Alan"]
+description = "pjson language support with a custom tree-sitter grammar (unquoted keys, GA strings, comments)."
+repository = "local"
+
+[grammars.pjson]
+repository = "grammar"
+rev = "HEAD"
