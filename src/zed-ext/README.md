@@ -57,6 +57,19 @@ npx -y -p tree-sitter-cli tree-sitter generate          # 生成 src/parser.c
 
 验证：`npx -y -p tree-sitter-cli tree-sitter parse <文件>.pjson` 应无 `ERROR` 节点。
 
+## 色值出处
+
+调色板不是凭空自定义，而是逐条取自 VSCode 仓库内置主题文件
+（github.com/microsoft/vscode → `extensions/theme-defaults/themes/`）：
+
+- 基础层 `light_vs.json`：comment `#008000`、string `#a31515`、
+  constant.language `#0000ff`、invalid `#cd3131`、keyword `#0000ff` 等；
+- 覆盖层 `light_plus.json`（Default Light+ 相对基底的差异）：
+  keyword.control `#AF00DB`、variable `#001080`、function `#795E26`、
+  escape `#EE0000`、object-literal key `#001080` 等。
+
+二者合并即本目录 `theme/vscode-light-plus-clone.json` 的 syntax 色值；
+capture → scope 的对应关系（如"无引号键名 → invalid"）是 PJson 语义下的映射决策。
 ## 配色映射（克隆主题）
 
 | 元素 | capture | 颜色 |
