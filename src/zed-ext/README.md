@@ -26,17 +26,21 @@ zed-ext/
 
 ## 安装（本机当前做法）
 
-1. 将本目录放到稳定位置（当前为仓库内 `src/zed-ext`）。
-2. 建 junction 并登记进 Zed 扩展索引：
-   - `mklink /J "%LOCALAPPDATA%\Zed\extensions\installed\pjson" "<本目录>"`
-   - 在 `%LOCALAPPDATA%\Zed\extensions\index.json` 中登记 `extensions.pjson` 与 `languages.pjson`
-     （`query_files` 位标志：highlights=1 | brackets=2 | outline=4 | indents=8 = 15）。
-3. 主题：把 `theme/vscode-light-plus-clone.json` 复制到
-   `%APPDATA%\Zed\themes\`，并在 `%APPDATA%\Zed\settings.json` 设：
-   ```json
-   "theme": { "mode": "system", "light": "VSCode Light+ (clone)", "dark": "One Dark" }
-   ```
-4. 重启 Zed。打开 `.pjson` / `.psjson` 文件，状态栏应显示 `pjson`。
+```powershell
+pwsh -File install.ps1
+```
+
+脚本幂等、可重复运行，依次完成：
+
+1. 建 junction：`%LOCALAPPDATA%\Zed\extensions\installed\pjson` → 本目录
+   （PowerShell 写法 `New-Item -ItemType Junction`；cmd 内建命令 `mklink /J` 是它的等价物——
+   mklink 是 cmd.exe 内建命令而非独立 exe，在 PowerShell 里不能直接当程序调用）；
+2. 在 `%LOCALAPPDATA%\Zed\extensions\index.json` 登记 `extensions.pjson` 与 `languages.pjson`
+   （`query_files` 位标志：highlights=1 | brackets=2 | outline=4 | indents=8 = 15）；
+3. 复制 `theme/vscode-light-plus-clone.json` 到 `%APPDATA%\Zed\themes\`；
+3. 把 `%APPDATA%\Zed\settings.json` 的 `theme.light` 指向克隆主题。
+
+重启 Zed 后打开 `.pjson` / `.psjson` 文件，状态栏显示 `pjson` 即成功。
 
 ## 重新编译语法
 
